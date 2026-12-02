@@ -1,0 +1,101 @@
+{
+  "campaign_id": "03_japandi_gallery_collection",
+  "brand": "Vellum Studio",
+  "sku": "VS-SET",
+  "title": "Vellum Studio — Complete Minimalist Gallery Wall Collection",
+  "promo_code": "VELLUM15",
+  "promo_text": "15% OFF • CODE: VELLUM15",
+  "scenes": [
+    {
+      "id": 1,
+      "kicker": "QUIET LUXURY INTERIORS",
+      "headline": "TRANSFORM EMPTY WALLS",
+      "asset": "assets/03_family_japandi.jpg",
+      "theme": "charcoal",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "An empty wall changes the entire mood of your home."
+    },
+    {
+      "id": 2,
+      "kicker": "SIGNATURE FAMILY PRINT",
+      "headline": "TIMELESS EDITORIAL SERIF",
+      "asset": "assets/09_roman_monogram.jpg",
+      "theme": "linen",
+      "motion": "pan_up",
+      "transition": "light_leak",
+      "text": "Start with a personalized monogram or family established date print."
+    },
+    {
+      "id": 3,
+      "kicker": "MEMORY MAPS",
+      "headline": "PLACES THAT MATTER MOST",
+      "asset": "assets/01_map_hero.jpg",
+      "theme": "warm_sand",
+      "motion": "zoom_out",
+      "transition": "whip_right",
+      "text": "Pair it with your custom Where We Met coordinates map."
+    },
+    {
+      "id": 4,
+      "kicker": "BOTANICAL & PET ART",
+      "headline": "DELICATE FINE-LINE DETAILS",
+      "asset": "assets/06_pet_lineart.jpg",
+      "theme": "sage",
+      "motion": "dolly_left",
+      "transition": "light_leak",
+      "text": "Add bespoke pet line art or a birth flower bouquet."
+    },
+    {
+      "id": 5,
+      "kicker": "COHESIVE PALETTE",
+      "headline": "DESIGNED TO PAIR TOGETHER",
+      "asset": "assets/10_amalfi.jpg",
+      "theme": "linen",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "Every Vellum Studio piece shares one harmonious warm Japandi palette."
+    },
+    {
+      "id": 6,
+      "kicker": "MUSEUM GRADE PAPER",
+      "headline": "200 GSM ARCHIVAL MATTE",
+      "asset": "assets/04_wedding_vows.jpg",
+      "theme": "warm_sand",
+      "motion": "pan_down",
+      "transition": "light_leak",
+      "text": "Printed on two hundred GSM matte paper with archival pigment inks."
+    },
+    {
+      "id": 7,
+      "kicker": "FLEXIBLE FORMATS",
+      "headline": "DIGITAL • UNFRAMED • FRAMED",
+      "asset": "assets/07_birth_stats.jpg",
+      "theme": "linen",
+      "motion": "dolly_right",
+      "transition": "whip_right",
+      "text": "Available as instant digital downloads, rolled prints, or solid wood frames."
+    },
+    {
+      "id": 8,
+      "kicker": "LOCAL FULFILLMENT",
+      "headline": "FAST US • UK • EU DELIVERY",
+      "asset": "assets/05_first_home.jpg",
+      "theme": "sage",
+      "motion": "zoom_out",
+      "transition": "light_leak",
+      "text": "Produced locally near you for fast delivery and zero customs hassle."
+    },
+    {
+      "id": 9,
+      "kicker": "VELLUM STUDIO",
+      "headline": "BUILD YOUR GALLERY WALL",
+      "asset": "assets/08_timeline.jpg",
+      "theme": "charcoal",
+      "motion": "zoom_in",
+      "transition": "none",
+      "is_cta": true,
+      "text": "Save fifteen percent on your Vellum Studio order with code VELLUM15."
+    }
+  ]
+}

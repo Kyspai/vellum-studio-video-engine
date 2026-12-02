@@ -1,0 +1,101 @@
+{
+  "campaign_id": "02_birth_flower_gift",
+  "brand": "Vellum Studio",
+  "sku": "VS-P06",
+  "title": "Nana's Garden — Custom Birth Flower Bouquet Poster",
+  "promo_code": "VELLUM15",
+  "promo_text": "15% OFF • CODE: VELLUM15",
+  "scenes": [
+    {
+      "id": 1,
+      "kicker": "GIFT FOR MOM & NANA",
+      "headline": "THE GIFT THAT BRINGS TEARS",
+      "asset": "assets/02_birth_flower.jpg",
+      "theme": "charcoal",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "Looking for a meaningful gift that will make Mom smile instantly?"
+    },
+    {
+      "id": 2,
+      "kicker": "12 BIRTH MONTHS",
+      "headline": "FINE-LINE BOTANICAL ART",
+      "asset": "assets/07_birth_stats.jpg",
+      "theme": "linen",
+      "motion": "pan_up",
+      "transition": "light_leak",
+      "text": "Build a custom bouquet using every child or grandchild's birth flower."
+    },
+    {
+      "id": 3,
+      "kicker": "PERSONALIZED NAMES",
+      "headline": "CUSTOM TITLE & RIBBON",
+      "asset": "assets/03_family_japandi.jpg",
+      "theme": "warm_sand",
+      "motion": "zoom_out",
+      "transition": "whip_right",
+      "text": "Add your custom title, family names, and delicate ribbon finishing."
+    },
+    {
+      "id": 4,
+      "kicker": "WARM MINIMALIST",
+      "headline": "FITS EVERY HOME STYLE",
+      "asset": "assets/06_pet_lineart.jpg",
+      "theme": "sage",
+      "motion": "dolly_left",
+      "transition": "light_leak",
+      "text": "Curated in Vellum Studio's warm Japandi linen, sage, and charcoal palettes."
+    },
+    {
+      "id": 5,
+      "kicker": "SOLID OAK FRAME",
+      "headline": "ARCHIVAL 300 DPI PRINT",
+      "asset": "assets/04_wedding_vows.jpg",
+      "theme": "linen",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "Printed on archival two hundred GSM matte paper for crisp botanical lines."
+    },
+    {
+      "id": 6,
+      "kicker": "5 DIGITAL RATIOS",
+      "headline": "INSTANT DOWNLOAD OPTION",
+      "asset": "assets/09_roman_monogram.jpg",
+      "theme": "warm_sand",
+      "motion": "pan_down",
+      "transition": "light_leak",
+      "text": "Need it tonight? Grab the instant five-ratio high-resolution digital bundle."
+    },
+    {
+      "id": 7,
+      "kicker": "THREE WAYS TO GIFT",
+      "headline": "DIGITAL • POSTER • FRAMED",
+      "asset": "assets/05_first_home.jpg",
+      "theme": "linen",
+      "motion": "dolly_right",
+      "transition": "whip_right",
+      "text": "Choose instant download, rolled poster, or a ready-to-hang solid oak frame."
+    },
+    {
+      "id": 8,
+      "kicker": "3 SIMPLE STEPS",
+      "headline": "FAST LOCAL FULFILLMENT",
+      "asset": "assets/08_timeline.jpg",
+      "theme": "sage",
+      "motion": "zoom_out",
+      "transition": "light_leak",
+      "text": "Printed and shipped locally across North America, the UK, and Europe."
+    },
+    {
+      "id": 9,
+      "kicker": "VELLUM STUDIO",
+      "headline": "CREATE YOUR BOUQUET TODAY",
+      "asset": "assets/02_birth_flower.jpg",
+      "theme": "charcoal",
+      "motion": "zoom_in",
+      "transition": "none",
+      "is_cta": true,
+      "text": "Design your custom family bouquet at Vellum Studio with code VELLUM15."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "campaign_id": "01_where_we_met_map",
+  "brand": "Vellum Studio",
+  "sku": "VS-P05",
+  "title": "Where We Met — Custom Minimalist Map & Coordinates Poster",
+  "promo_code": "VELLUM15",
+  "promo_text": "15% OFF • CODE: VELLUM15",
+  "scenes": [
+    {
+      "id": 1,
+      "kicker": "ANNIVERSARY GIFT IDEA",
+      "headline": "STOP BUYING GENERIC GIFTS",
+      "asset": "assets/01_map_hero.jpg",
+      "theme": "charcoal",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "Stop buying generic anniversary gifts that get forgotten in a week."
+    },
+    {
+      "id": 2,
+      "kicker": "THE EXACT MOMENT",
+      "headline": "WHERE YOUR STORY BEGAN",
+      "asset": "assets/05_first_home.jpg",
+      "theme": "linen",
+      "motion": "pan_up",
+      "transition": "light_leak",
+      "text": "Turn the exact place you met into timeless minimalist wall art."
+    },
+    {
+      "id": 3,
+      "kicker": "CUSTOM COORDINATES",
+      "headline": "EVERY STREET & HEART PIN",
+      "asset": "assets/08_timeline.jpg",
+      "theme": "warm_sand",
+      "motion": "zoom_out",
+      "transition": "whip_right",
+      "text": "Every map is custom typeset with your city, date, and exact coordinates."
+    },
+    {
+      "id": 4,
+      "kicker": "JAPANDI AESTHETIC",
+      "headline": "LINEN • CHARCOAL • SAGE",
+      "asset": "assets/03_family_japandi.jpg",
+      "theme": "sage",
+      "motion": "dolly_left",
+      "transition": "light_leak",
+      "text": "Designed in Vellum Studio's calm linen, charcoal, and sage tones."
+    },
+    {
+      "id": 5,
+      "kicker": "GALLERY QUALITY",
+      "headline": "200 GSM MUSEUM MATTE",
+      "asset": "assets/04_wedding_vows.jpg",
+      "theme": "linen",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "Printed at true three hundred DPI on heavyweight museum matte paper."
+    },
+    {
+      "id": 6,
+      "kicker": "EVERY FRAME SIZE",
+      "headline": "8×10 • 12×16 • A3 • 18×24",
+      "asset": "assets/09_roman_monogram.jpg",
+      "theme": "warm_sand",
+      "motion": "pan_down",
+      "transition": "light_leak",
+      "text": "Choose from four gallery sizes or instant five-ratio digital download files."
+    },
+    {
+      "id": 7,
+      "kicker": "THREE FORMATS",
+      "headline": "DIGITAL • POSTER • FRAMED",
+      "asset": "assets/02_birth_flower.jpg",
+      "theme": "linen",
+      "motion": "dolly_right",
+      "transition": "whip_right",
+      "text": "Order it digital, unframed, or ready to hang in solid wood."
+    },
+    {
+      "id": 8,
+      "kicker": "FAST LOCAL SHIPPING",
+      "headline": "PRINTED IN US • UK • EU • CA",
+      "asset": "assets/10_amalfi.jpg",
+      "theme": "sage",
+      "motion": "zoom_out",
+      "transition": "light_leak",
+      "text": "Produced locally across the US, UK, and Europe for fast delivery."
+    },
+    {
+      "id": 9,
+      "kicker": "VELLUM STUDIO",
+      "headline": "PERSONALIZE YOURS TODAY",
+      "asset": "assets/01_map_hero.jpg",
+      "theme": "charcoal",
+      "motion": "zoom_in",
+      "transition": "none",
+      "is_cta": true,
+      "text": "Personalize yours in seconds at Vellum Studio with code VELLUM15."
+    }
+  ]
+}

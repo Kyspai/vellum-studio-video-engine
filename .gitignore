@@ -1,0 +1,30 @@
+# Secrets & Environment (PUBLIC REPO SECURITY)
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Dependencies & Build Artifacts
+node_modules/
+build/
+out/
+dist/
+publish_queue/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated Audio (re-generated on demand in CI or locally)
+public/audio/*.mp3
+public/audio/*.wav
+public/audio/timeline.json
+
+# Customer / Bulk Data (never commit CSVs)
+*.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

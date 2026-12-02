@@ -1,0 +1,29 @@
+{
+  "brand": "Vellum Studio",
+  "provider": "gemini-tts",
+  "voice": "Sadaltager",
+  "gemini_model": "gemini-2.5-flash-preview-tts",
+  "language": "en-US",
+  "single_voice_lock": true,
+  "inter_sentence_gap_sec": 0.06,
+  "cta_silence_drop_sec": 0.45,
+  "target_duration_sec": {
+    "min": 30.0,
+    "max": 45.0
+  },
+  "fallback": {
+    "provider": "edge-tts",
+    "voices": [
+      "en-US-BrianNeural",
+      "en-US-AndrewMultilingualNeural",
+      "en-US-GuyNeural"
+    ],
+    "rate": "+4%"
+  },
+  "mastering": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "music_bed_db": -16.0,
+    "loudnorm_target": "I=-14:TP=-1.5:LRA=9"
+  }
+}

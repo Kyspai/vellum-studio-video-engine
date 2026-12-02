@@ -1,0 +1,73 @@
+name: Render Vellum Studio Reel (1080x1920)
+
+on:
+  workflow_dispatch:
+    inputs:
+      campaign:
+        description: "Kampanya JSON dosyasi"
+        required: true
+        default: "campaigns/01_where_we_met_map.json"
+        type: choice
+        options:
+          - campaigns/01_where_we_met_map.json
+          - campaigns/02_birth_flower_gift.json
+          - campaigns/03_japandi_gallery_collection.json
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg & Remotion browser libs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo apt-get install -y ffmpeg
+
+      - name: Install Python audio dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Synthesize Neural VO + 3-Layer Stereo Master (-14 LUFS)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/prepare_audio.py --campaign "${{ github.event.inputs.campaign || 'campaigns/01_where_we_met_map.json' }}"
+
+      - name: Render 1080x1920 MP4 with Remotion 4
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts VellumReel out/video_1080x1920.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+
+      - name: Extract QA Frames & Verify Specs
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,channels,sample_rate -of default=noprint_wrappers=1 out/video_1080x1920.mp4
+          ffmpeg -y -ss 2.0 -i out/video_1080x1920.mp4 -frames:v 1 out/qa_scene1.jpg
+          ffmpeg -y -ss 16.0 -i out/video_1080x1920.mp4 -frames:v 1 out/qa_scene5.jpg
+          ffmpeg -y -sseof -2.0 -i out/video_1080x1920.mp4 -frames:v 1 out/qa_scene9.jpg
+
+      - name: Upload Rendered Video Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vellum-studio-reel-${{ github.run_number }}
+          path: |
+            out/video_1080x1920.mp4
+            out/qa_scene1.jpg
+            out/qa_scene5.jpg
+            out/qa_scene9.jpg
+            public/audio/timeline.json
+          retention-days: 14
