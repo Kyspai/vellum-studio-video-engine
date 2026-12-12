@@ -1,0 +1,101 @@
+{
+  "campaign_id": "03_phone_case_monogram",
+  "brand": "Vellum Studio",
+  "sku": "VS-C01",
+  "title": "Quiet Luxury Monogram & Birth Flower MagSafe Phone Case",
+  "promo_code": "VELLUM15",
+  "promo_text": "15% OFF • CODE: VELLUM15",
+  "scenes": [
+    {
+      "id": 1,
+      "kicker": "EVERYDAY QUIET LUXURY",
+      "headline": "UPGRADE YOUR PHONE CASE",
+      "asset": "assets/11_phone_case_monogram.png",
+      "theme": "charcoal",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "You hold your phone all day, so why settle for boring plastic?"
+    },
+    {
+      "id": 2,
+      "kicker": "BOTANICAL EDITION",
+      "headline": "FINE-LINE BIRTH FLOWERS",
+      "asset": "assets/12_phone_case_birth_flower.png",
+      "theme": "linen",
+      "motion": "pan_up",
+      "transition": "light_leak",
+      "text": "Choose your custom birth flower or personalized Roman numeral monogram."
+    },
+    {
+      "id": 3,
+      "kicker": "COHESIVE AESTHETIC",
+      "headline": "MATCH YOUR HOME DECOR",
+      "asset": "assets/09_roman_monogram.jpg",
+      "theme": "warm_sand",
+      "motion": "zoom_out",
+      "transition": "whip_right",
+      "text": "Designed in the exact same editorial serif as our gallery wall prints."
+    },
+    {
+      "id": 4,
+      "kicker": "JAPANDI PALETTE",
+      "headline": "LINEN • SAGE • CHARCOAL",
+      "asset": "assets/03_family_japandi.jpg",
+      "theme": "sage",
+      "motion": "dolly_left",
+      "transition": "light_leak",
+      "text": "Available in Vellum Studio's signature linen, sage, and charcoal tones."
+    },
+    {
+      "id": 5,
+      "kicker": "PRECISION ENGINEERED",
+      "headline": "CAMERA & MAGSAFE ALIGNED",
+      "asset": "assets/11_phone_case_monogram.png",
+      "theme": "linen",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "Precision-aligned for camera clearance and seamless MagSafe charging."
+    },
+    {
+      "id": 6,
+      "kicker": "DUAL-LAYER TOUGH",
+      "headline": "IMPACT & SCRATCH RESISTANT",
+      "asset": "assets/02_birth_flower.jpg",
+      "theme": "warm_sand",
+      "motion": "pan_down",
+      "transition": "light_leak",
+      "text": "Dual-layer impact protection meets a smooth matte scratch-resistant finish."
+    },
+    {
+      "id": 7,
+      "kicker": "GIFT-WORTHY DETAIL",
+      "headline": "CUSTOM NAME & INITIALS",
+      "asset": "assets/12_phone_case_birth_flower.png",
+      "theme": "sage",
+      "motion": "dolly_right",
+      "transition": "whip_right",
+      "text": "Add your initials, full name, or meaningful date in seconds."
+    },
+    {
+      "id": 8,
+      "kicker": "MADE TO ORDER",
+      "headline": "CRISP 300 DPI PRINT",
+      "asset": "assets/01_map_hero.jpg",
+      "theme": "linen",
+      "motion": "zoom_out",
+      "transition": "light_leak",
+      "text": "Printed on demand at three hundred DPI and shipped right to your door."
+    },
+    {
+      "id": 9,
+      "kicker": "VELLUM STUDIO",
+      "headline": "DESIGN YOUR CASE TODAY",
+      "asset": "assets/11_phone_case_monogram.png",
+      "theme": "charcoal",
+      "motion": "zoom_in",
+      "transition": "none",
+      "is_cta": true,
+      "text": "Save fifteen percent on your custom case today with code VELLUM15."
+    }
+  ]
+}
