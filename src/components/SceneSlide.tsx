@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { SceneData } from "../types";
 
 interface Props {
@@ -7,6 +7,7 @@ interface Props {
   sceneIndex: number;
   totalScenes: number;
   promoText: string;
+  brand: string;
 }
 
 const THEMES = {
@@ -46,9 +47,27 @@ const THEMES = {
     muted: "#5B6058",
     accent: "#B86B4B",
   },
+  tarmac_dark: {
+    bg: "#121214",
+    bg2: "#0B0B0D",
+    card: "rgba(28, 28, 32, 0.96)",
+    cardBorder: "rgba(237, 234, 226, 0.16)",
+    ink: "#EDEAE2",
+    muted: "#8C8F94",
+    accent: "#D93829",
+  },
+  tarmac_bone: {
+    bg: "#E6E2D8",
+    bg2: "#DBD6C9",
+    card: "rgba(245, 242, 235, 0.96)",
+    cardBorder: "#C8C2B4",
+    ink: "#18181A",
+    muted: "#5A5C60",
+    accent: "#D93829",
+  },
 };
 
-export const SceneSlide: React.FC<Props> = ({ scene, sceneIndex, totalScenes, promoText }) => {
+export const SceneSlide: React.FC<Props> = ({ scene, sceneIndex, totalScenes, promoText, brand }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const th = THEMES[scene.theme] ?? THEMES.linen;
@@ -157,7 +176,7 @@ export const SceneSlide: React.FC<Props> = ({ scene, sceneIndex, totalScenes, pr
                 backgroundColor:
                   i <= sceneIndex
                     ? th.accent
-                    : scene.theme === "charcoal"
+                    : scene.theme === "charcoal" || scene.theme === "tarmac_dark"
                     ? "rgba(247,245,240,0.2)"
                     : "rgba(30,30,30,0.14)",
               }}
@@ -171,9 +190,10 @@ export const SceneSlide: React.FC<Props> = ({ scene, sceneIndex, totalScenes, pr
             fontSize: 20,
             letterSpacing: "0.26em",
             color: barTextCol,
+            textTransform: "uppercase",
           }}
         >
-          VELLUM STUDIO
+          {brand || "VELLUM STUDIO"}
         </div>
       </div>
 
@@ -227,7 +247,7 @@ export const SceneSlide: React.FC<Props> = ({ scene, sceneIndex, totalScenes, pr
         </div>
       </div>
 
-      {/* Fotogercekci Mockup Sahnesi (Y: 450 - 1060 px, 9:16 Guvenli Alan) */}
+      {/* Fotogercekci Mockup veya MP4/WebM B-Roll Sahnesi (Y: 450 - 1060 px, 9:16 Guvenli Alan) */}
       <div
         style={{
           position: "absolute",
@@ -243,15 +263,28 @@ export const SceneSlide: React.FC<Props> = ({ scene, sceneIndex, totalScenes, pr
           filter: stageBlur > 0.2 ? `blur(${stageBlur.toFixed(1)}px)` : undefined,
         }}
       >
-        <Img
-          src={staticFile(scene.asset)}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            transform: `translate3d(${imgX}px, ${imgY}px, 0) scale(${imgScale})`,
-          }}
-        />
+        {/\.(mp4|webm)$/i.test(scene.asset) ? (
+          <OffthreadVideo
+            muted
+            src={staticFile(scene.asset)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `translate3d(${imgX}px, ${imgY}px, 0) scale(${imgScale})`,
+            }}
+          />
+        ) : (
+          <Img
+            src={staticFile(scene.asset)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `translate3d(${imgX}px, ${imgY}px, 0) scale(${imgScale})`,
+            }}
+          />
+        )}
       </div>
 
       {/* 9. Sahne Imza CTA Karti (Y: 1272 - 1372 px, alt UI'dan guvenli) */}
@@ -260,12 +293,12 @@ export const SceneSlide: React.FC<Props> = ({ scene, sceneIndex, totalScenes, pr
           style={{
             position: "absolute",
             top: 1272,
-            left: 140,
-            right: 140,
+            left: 96,
+            right: 96,
             height: 92,
             borderRadius: 46,
-            backgroundColor: "#B86B4B",
-            boxShadow: "0 18px 40px rgba(184, 107, 75, 0.45)",
+            backgroundColor: th.accent,
+            boxShadow: `0 18px 40px ${th.accent}70`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -276,12 +309,13 @@ export const SceneSlide: React.FC<Props> = ({ scene, sceneIndex, totalScenes, pr
             style={{
               fontFamily: "'Montserrat', sans-serif",
               fontWeight: 600,
-              fontSize: 28,
-              letterSpacing: "0.16em",
+              fontSize: 25,
+              letterSpacing: "0.12em",
               color: "#FFFFFF",
+              whiteSpace: "nowrap",
             }}
           >
-            {promoText}  •  LINK IN BIO
+            {promoText}
           </span>
         </div>
       )}

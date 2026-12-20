@@ -9,7 +9,7 @@ export interface SceneData {
   kicker: string;
   headline: string;
   asset: string;
-  theme: "linen" | "warm_sand" | "charcoal" | "sage";
+  theme: "linen" | "warm_sand" | "charcoal" | "sage" | "tarmac_dark" | "tarmac_bone";
   motion: "zoom_in" | "zoom_out" | "pan_up" | "pan_down" | "dolly_left" | "dolly_right";
   transition: "whip_left" | "whip_right" | "light_leak" | "none";
   is_cta?: boolean;

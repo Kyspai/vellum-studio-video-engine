@@ -6,15 +6,16 @@ interface Props {
   words: WordTiming[];
   globalSec: number;
   darkSurface: boolean;
+  accentColor?: string;
 }
 
 /**
  * Taban Cizgisi Kilitli Parlayan Karaoke Serif Altyazi (Y: 1100 - 1240 px)
  * - 3-5 kelimelik akici bloklar halinde gosterilir (TikTok/Reels/Shorts UI'leriyle SIFIR cakisma)
- * - Aktif kelime yumusak terracotta (#B86B4B) parilti + hafif spring scale alir
+ * - Aktif kelime yumusak parilti + hafif spring scale alir
  * - Sabit inline-flex kutular sayesinde komsu kelimelere ASLA carpmaz, yukari-asagi ziplamaz
  */
-export const KaraokeSubtitles: React.FC<Props> = ({ words, globalSec, darkSurface }) => {
+export const KaraokeSubtitles: React.FC<Props> = ({ words, globalSec, darkSurface, accentColor = "#B86B4B" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -96,9 +97,9 @@ export const KaraokeSubtitles: React.FC<Props> = ({ words, globalSec, darkSurfac
                 lineHeight: 1.15,
                 padding: "4px 12px",
                 borderRadius: 14,
-                backgroundColor: isActive ? "#B86B4B" : "transparent",
+                backgroundColor: isActive ? accentColor : "transparent",
                 color: isActive ? "#FFFFFF" : isSpoken ? spokenColor : upcomingColor,
-                boxShadow: isActive ? "0 6px 20px rgba(184, 107, 75, 0.45)" : "none",
+                boxShadow: isActive ? `0 6px 20px ${accentColor}73` : "none",
                 transform: `scale(${scale})`,
                 transformOrigin: "center bottom",
                 whiteSpace: "nowrap",

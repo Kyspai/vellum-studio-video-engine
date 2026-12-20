@@ -38,6 +38,7 @@ export const VellumReel: React.FC<VellumReelProps> = ({ timeline }) => {
               sceneIndex={idx}
               totalScenes={scenes.length}
               promoText={timeline.promo_text}
+              brand={timeline.brand || "VELLUM STUDIO"}
             />
           </Sequence>
         );
@@ -47,7 +48,12 @@ export const VellumReel: React.FC<VellumReelProps> = ({ timeline }) => {
         <KaraokeSubtitles
           words={activeScene.words}
           globalSec={globalSec}
-          darkSurface={activeScene.theme === "charcoal"}
+          darkSurface={activeScene.theme === "charcoal" || activeScene.theme === "tarmac_dark"}
+          accentColor={
+            activeScene.theme === "tarmac_dark" || activeScene.theme === "tarmac_bone"
+              ? "#D93829"
+              : "#B86B4B"
+          }
         />
       )}
     </AbsoluteFill>

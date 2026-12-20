@@ -1,0 +1,102 @@
+{
+  "campaign_id": "04_tarmac_sector03_drop",
+  "brand": "TARMAC DIVISION",
+  "audio_style": "motorsport_synth",
+  "sku": "TD-01",
+  "title": "SECTOR 03 // Heavyweight Motorsport & Telemetry Streetwear Drop",
+  "promo_code": "BUNDLE",
+  "promo_text": "2-PACK $78 • FULL-FIT $118 • FREE US/AU SHIPPING",
+  "scenes": [
+    {
+      "id": 1,
+      "kicker": "HEAVYWEIGHT TELEMETRY DROP",
+      "headline": "STOP WEARING THIN FAST FASHION",
+      "asset": "assets/tarmac/01_TD-01_sector03.png",
+      "theme": "tarmac_dark",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "Stop wearing paper-thin graphic tees that lose their shape in three washes."
+    },
+    {
+      "id": 2,
+      "kicker": "FABRIC ARCHITECTURE",
+      "headline": "260 GSM TEE • 430 GSM HOODIE",
+      "asset": "assets/tarmac/02_gsm_proof.png",
+      "theme": "tarmac_bone",
+      "motion": "pan_up",
+      "transition": "light_leak",
+      "text": "Tarmac Division builds true two hundred sixty GSM tees and four thirty hoodies."
+    },
+    {
+      "id": 3,
+      "kicker": "TD-02 // NIGHT TOUGE",
+      "headline": "SUNFADE HEAVYWEIGHT FLEECE",
+      "asset": "assets/tarmac/03_TD-02_touge.png",
+      "theme": "tarmac_dark",
+      "motion": "zoom_out",
+      "transition": "whip_right",
+      "text": "Every piece is garment-dyed with a washed asphalt finish and structured drape."
+    },
+    {
+      "id": 4,
+      "kicker": "100% ORIGINAL GRAPHICS",
+      "headline": "TELEMETRY & AERO ARCHIVE",
+      "asset": "assets/tarmac/04_TD-04_chicane.png",
+      "theme": "tarmac_bone",
+      "motion": "dolly_left",
+      "transition": "light_leak",
+      "text": "Designed from scratch with wind tunnel schematics, elevation contours, and pit telemetry."
+    },
+    {
+      "id": 5,
+      "kicker": "TD-05 // REDLINE CHRONO",
+      "headline": "11,000 RPM BACK PRINT",
+      "asset": "assets/tarmac/05_TD-05_redline.png",
+      "theme": "tarmac_dark",
+      "motion": "zoom_in",
+      "transition": "whip_left",
+      "text": "Printed at crisp three hundred DPI with custom inner neck branding on every garment."
+    },
+    {
+      "id": 6,
+      "kicker": "DROPPED SHOULDER CUT",
+      "headline": "TRUE BOXY OVERSIZED FIT",
+      "asset": "assets/tarmac/06_size_guide.png",
+      "theme": "tarmac_bone",
+      "motion": "pan_down",
+      "transition": "light_leak",
+      "text": "Engineered with a dropped shoulder boxy silhouette from small to double XL."
+    },
+    {
+      "id": 7,
+      "kicker": "TD-07 // LATE BRAKING CLUB",
+      "headline": "BUILT FOR DAILY ROTATION",
+      "asset": "assets/tarmac/07_TD-07_apex.png",
+      "theme": "tarmac_dark",
+      "motion": "dolly_right",
+      "transition": "whip_right",
+      "text": "Pair our statement back prints with the minimalist Tarmac Uniform essential tee."
+    },
+    {
+      "id": 8,
+      "kicker": "US & AUSTRALIA DELIVERY",
+      "headline": "BUILD YOUR ROTATION BUNDLE",
+      "asset": "assets/tarmac/08_bundle_offer.png",
+      "theme": "tarmac_bone",
+      "motion": "zoom_out",
+      "transition": "light_leak",
+      "text": "Grab a two-pack rotation for seventy-eight dollars or the full-fit uniform for one eighteen."
+    },
+    {
+      "id": 9,
+      "kicker": "TARMAC DIVISION",
+      "headline": "FREE US & AU BUNDLE SHIPPING",
+      "asset": "assets/tarmac/09_TD-10_uniform.png",
+      "theme": "tarmac_dark",
+      "motion": "zoom_in",
+      "transition": "none",
+      "is_cta": true,
+      "text": "Build your heavyweight rotation now at Tarmac Division with free bundle shipping."
+    }
+  ]
+}

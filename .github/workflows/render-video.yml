@@ -13,6 +13,7 @@ on:
           - campaigns/02_birth_flower_gift.json
           - campaigns/03_phone_case_monogram.json
           - campaigns/03_japandi_gallery_collection.json
+          - campaigns/04_tarmac_sector03_drop.json
 
 jobs:
   render:

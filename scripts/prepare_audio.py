@@ -287,16 +287,89 @@ def synthesize_warm_piano_bed(duration_sec: float, sr: int = SR) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# 4. Katman 3: Sahne Gecisi Foley / Soft Air Whoosh (Stereo)
+# 3b. Katman 2b: Karanlik Luks Motorsport Analog Sub-Bass & Minimalist Synth Pulse
 # ---------------------------------------------------------------------------
-def synthesize_whoosh_sfx(duration_sec: float, transition_times: List[float], sr: int = SR) -> np.ndarray:
+def synthesize_motorsport_synth_bed(duration_sec: float, sr: int = SR) -> np.ndarray:
+    """
+    TARMAC DIVISION icin telifsiz karanlik luks analog sub-bass + minimalist synth pulse:
+    118 BPM (0.508s nabiz) koyu D-minor / F-major / C-major / A-minor pad + sub-bass.
+    """
+    n_samples = int(math.ceil(duration_sec * sr))
+    t = np.arange(n_samples, dtype=np.float32) / float(sr)
+    left = np.zeros(n_samples, dtype=np.float32)
+    right = np.zeros(n_samples, dtype=np.float32)
+
+    # Koyu analog bas & pad akorlari (Dm -> Bb -> F -> A)
+    roots = [36.71, 29.14, 43.65, 55.00]  # D1, Bb0/Bb1, F1, A1
+    pads = [
+        [146.83, 220.00, 261.63, 329.63],  # Dm9
+        [116.54, 174.61, 220.00, 293.66],  # Bbmaj7
+        [130.81, 174.61, 220.00, 261.63],  # F/C
+        [110.00, 164.81, 220.00, 261.63],  # Am7
+    ]
+    bar_sec = 4.0
+    beat_sec = 0.5  # 120 BPM net nabiz
+    n_bars = int(math.ceil(duration_sec / bar_sec))
+
+    # 8'lik minimalist analog synth pulse zarfi
+    pulse_phase = (t % (beat_sec * 0.5)) / (beat_sec * 0.5)
+    pulse_env = np.exp(-pulse_phase * 5.2).astype(np.float32)
+
+    for bar in range(n_bars):
+        start_s = int(bar * bar_sec * sr)
+        end_s = min(n_samples, int((bar + 1) * bar_sec * sr))
+        seg = end_s - start_s
+        if seg <= 0:
+            break
+        tt = t[start_s:end_s]
+        p_env = pulse_env[start_s:end_s]
+
+        # Derin analog sub-bass (temel + hafif doygun 2. harmonik)
+        f_sub = roots[bar % len(roots)]
+        sub = (
+            0.78 * np.sin(2.0 * np.pi * f_sub * tt)
+            + 0.24 * np.sin(2.0 * np.pi * (f_sub * 2.0) * tt)
+        ) * (0.55 + 0.45 * p_env)
+
+        # Genis stereo karanlik pad + pulse
+        pad_l = np.zeros(seg, dtype=np.float32)
+        pad_r = np.zeros(seg, dtype=np.float32)
+        for ni, pf in enumerate(pads[bar % len(pads)]):
+            detune = 1.003 + ni * 0.0007
+            pad_l += 0.22 * np.sin(2.0 * np.pi * pf * tt) * (0.45 + 0.55 * p_env)
+            pad_r += 0.22 * np.sin(2.0 * np.pi * (pf * detune) * tt + 0.4) * (0.45 + 0.55 * p_env)
+
+        left[start_s:end_s] += sub * 0.65 + pad_l
+        right[start_s:end_s] += sub * 0.65 + pad_r
+
+    # Hafif stereo delay
+    d_samp = int(0.185 * sr)
+    if d_samp < n_samples:
+        left[d_samp:] += right[:-d_samp] * 0.20
+        right[d_samp:] += left[:-d_samp] * 0.20
+
+    fade_in = min(int(0.5 * sr), n_samples)
+    fade_out = min(int(1.2 * sr), n_samples)
+    left[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
+    right[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
+    left[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
+    right[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
+
+    stereo = np.stack([left, right], axis=1)
+    peak = float(np.max(np.abs(stereo))) + 1e-6
+    return (stereo / peak) * 0.58
+
+
+# ---------------------------------------------------------------------------
+# 4. Katman 3: Sahne Gecisi Foley / Soft Air Whoosh + Telemetry Click (Stereo)
+# ---------------------------------------------------------------------------
+def synthesize_whoosh_sfx(duration_sec: float, transition_times: List[float], sr: int = SR, telemetry_click: bool = False) -> np.ndarray:
     n_samples = int(math.ceil(duration_sec * sr))
     stereo = np.zeros((n_samples, 2), dtype=np.float32)
     rng = np.random.default_rng(42)
 
     whoosh_len = int(0.30 * sr)
     tt = np.linspace(0.0, 1.0, whoosh_len, dtype=np.float32)
-    # Yumusak bell zarfi
     env = np.maximum(0.0, np.sin(tt * np.pi)) ** 2.2
 
     for idx, t_mark in enumerate(transition_times):
@@ -307,13 +380,19 @@ def synthesize_whoosh_sfx(duration_sec: float, transition_times: List[float], sr
         if seg <= 10:
             continue
         noise = rng.standard_normal(seg).astype(np.float32)
-        # Basit low-pass yumusatma (hareketli ortalama) -> sicak hava hissi
         kernel = np.ones(28, dtype=np.float32) / 28.0
         soft = np.convolve(noise, kernel, mode="same") * env[:seg]
-        # Hafif stereo pan hareketi (soldan saga / sagdan sola)
         pan = np.linspace(0.25, 0.75, seg, dtype=np.float32) if idx % 2 == 0 else np.linspace(0.75, 0.25, seg, dtype=np.float32)
         stereo[start:end, 0] += soft * (1.0 - pan) * 0.14
         stereo[start:end, 1] += soft * pan * 0.14
+
+        if telemetry_click:
+            c_len = min(int(0.045 * sr), n_samples - center)
+            if c_len > 10:
+                ct = np.arange(c_len, dtype=np.float32) / float(sr)
+                click = np.sin(2.0 * np.pi * 1680.0 * ct) * np.exp(-ct * 75.0) * 0.12
+                stereo[center : center + c_len, 0] += click
+                stereo[center : center + c_len, 1] += click
 
     return stereo
 
@@ -459,8 +538,14 @@ def prepare_campaign_audio(campaign_path: Path) -> Dict[str, Any]:
         "-ac", "2", "-ar", str(SR), "-c:a", "pcm_s16le", str(vo_proc_wav),
     ])
 
-    # 4. Katman 2 (Muzik Yatagi): -16 dB ducking + 9. sahne CTA oncesi 0.45s silence drop
-    music_stereo = synthesize_warm_piano_bed(total_dur, sr=SR)
+    # 4. Katman 2 (Muzik Yatagi): audio_style secimi (japandi_piano | motorsport_synth) + -16 dB ducking + CTA silence drop
+    brand_name = campaign.get("brand", "Vellum Studio")
+    audio_style = (campaign.get("audio_style") or "japandi_piano").strip().lower()
+    if audio_style == "motorsport_synth":
+        music_stereo = synthesize_motorsport_synth_bed(total_dur, sr=SR)
+    else:
+        music_stereo = synthesize_warm_piano_bed(total_dur, sr=SR)
+
     # VO zarfina gore yumusak sidechain ducking
     vo_env = np.abs(vo_mono)
     win = int(0.12 * SR)
@@ -480,8 +565,10 @@ def prepare_campaign_audio(campaign_path: Path) -> Dict[str, Any]:
     music_wav = wdir / "layer2_music.wav"
     _write_wav_stereo_16(music_ducked, music_wav, sr=SR)
 
-    # 5. Katman 3 (Foley / Air Whoosh SFX)
-    sfx_stereo = synthesize_whoosh_sfx(total_dur, transition_times, sr=SR)
+    # 5. Katman 3 (Foley / Air Whoosh + Motorsport Telemetry Click SFX)
+    sfx_stereo = synthesize_whoosh_sfx(
+        total_dur, transition_times, sr=SR, telemetry_click=(audio_style == "motorsport_synth")
+    )
     sfx_wav = wdir / "layer3_sfx.wav"
     _write_wav_stereo_16(sfx_stereo, sfx_wav, sr=SR)
 
@@ -504,7 +591,8 @@ def prepare_campaign_audio(campaign_path: Path) -> Dict[str, Any]:
 
     timeline = {
         "campaign_id": cid,
-        "brand": "Vellum Studio",
+        "brand": brand_name,
+        "audio_style": audio_style,
         "title": campaign["title"],
         "promo_code": campaign.get("promo_code", "VELLUM15"),
         "promo_text": campaign.get("promo_text", "15% OFF • CODE: VELLUM15"),
